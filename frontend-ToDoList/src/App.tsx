@@ -205,6 +205,7 @@ export function App() {
     hour: 10,
   })
   const [isInboxOpen, setIsInboxOpen] = useState(false)
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<CalendarEventData | null>(null)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
 
@@ -836,27 +837,30 @@ export function App() {
   }
 
   return (
-    <main className={`h-screen w-screen overflow-hidden flex select-none font-sans antialiased relative transition-colors ${
+    <main className={`h-dvh w-screen overflow-hidden flex flex-col md:flex-row select-none font-sans antialiased relative transition-colors ${
       theme === 'dark' ? 'dark bg-[#111113] text-zinc-100' : 'bg-[#FAFAFA] text-zinc-900'
     }`}>
       {/* 2. LEFT PANEL: NAVIGATION RAIL & PROJECTS TREE */}
       <section
         aria-label="Navigation & Project Todos"
-        className={`flex shrink-0 z-20 relative transition-all duration-300 ease-in-out ${
-          mainView === 'kanban' ? 'w-[318px]' : 'w-[68px]'
+        className={`flex shrink-0 z-30 relative transition-all duration-300 ease-in-out w-0 md:w-[68px] ${
+          mainView === 'kanban' ? 'lg:w-[318px]' : ''
         }`}
       >
-        {/* A. Far-Left Mini Navigation Rail (w-[68px]) */}
+        {/* A. Far-Left Mini Navigation Rail (Bottom bar on Mobile, Rail 68px on Tablet/Desktop) */}
         <MiniNavRail
           currentView={mainView}
-          onChangeView={(v) => setMainView(v)}
+          onChangeView={(v) => {
+            setMainView(v)
+            setIsMobileSidebarOpen(false)
+          }}
           onOpenCommandPalette={() => setIsCommandOpen(true)}
           onToggleInbox={() => setIsInboxOpen((prev) => !prev)}
           isInboxActive={isInboxOpen}
           onLogout={handleLogout}
         />
 
-        {/* B. Secondary Projects Sidebar (Smooth Collapse when not in dashboard) */}
+        {/* B. Secondary Projects Sidebar (Drawer on Mobile/Tablet, Inline 250px on Desktop Kanban) */}
         <TodoSidebar
           groups={taskGroups}
           onToggleGroup={handleToggleGroup}
@@ -873,10 +877,18 @@ export function App() {
           selectedDayNumber={currentDays[selectedDayIndex]?.dayNumber || '08'}
           onSelectDate={handleSelectDateFromMiniCalendar}
           isVisible={mainView === 'kanban'}
+          isMobileOpen={isMobileSidebarOpen}
+          onCloseMobile={() => setIsMobileSidebarOpen(false)}
           activeProject={activeProjectFilter}
-          onSelectProject={(proj) => setActiveProjectFilter(proj)}
+          onSelectProject={(proj) => {
+            setActiveProjectFilter(proj)
+            setIsMobileSidebarOpen(false)
+          }}
           activeTaskFilter={activeTaskFilter}
-          onSelectTaskFilter={(tf) => setActiveTaskFilter(tf)}
+          onSelectTaskFilter={(tf) => {
+            setActiveTaskFilter(tf)
+            setIsMobileSidebarOpen(false)
+          }}
           isNewUser={isNewUser}
           userName={userName}
         />
@@ -885,7 +897,7 @@ export function App() {
       {/* 3. RIGHT PANEL: MULTI-VIEW WORKSPACE CANVAS */}
       <section
         aria-label="Main Productivity Canvas"
-        className={`flex-1 flex flex-col relative overflow-hidden transition-colors ${
+        className={`flex-1 flex flex-col relative overflow-hidden pb-14 md:pb-0 transition-colors ${
           theme === 'dark' ? 'bg-[#151518]' : 'bg-white'
         }`}
       >
@@ -901,7 +913,10 @@ export function App() {
           calendarView={calendarView}
           onChangeCalendarView={(view) => setCalendarView(view)}
           currentMainView={mainView}
-          onChangeMainView={(view) => setMainView(view)}
+          onChangeMainView={(view) => {
+            setMainView(view)
+            setIsMobileSidebarOpen(false)
+          }}
           onOpenCreateEvent={() => setIsCreateEventOpen(true)}
           onOpenSearch={() => setIsCommandOpen(true)}
           isInboxOpen={isInboxOpen}
@@ -916,6 +931,8 @@ export function App() {
           unreadNotificationCount={unreadCount}
           onUnreadCountChange={(c) => setUnreadCount(c)}
           onExportData={handleExportData}
+          showSidebarToggle={mainView === 'kanban'}
+          onToggleMobileSidebar={() => setIsMobileSidebarOpen((prev) => !prev)}
         />
 
         {/* B. Dynamic View Rendering with Smooth Transition */}

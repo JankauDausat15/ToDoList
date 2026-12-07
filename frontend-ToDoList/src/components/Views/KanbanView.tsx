@@ -523,13 +523,13 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
   return (
     <div
       onClick={() => setActiveCardMenuId(null)}
-      className={`flex-1 overflow-x-auto select-none transition-colors animate-in fade-in duration-200 ${
+      className={`flex-1 overflow-y-auto overflow-x-hidden select-none transition-colors animate-in fade-in duration-200 ${
         isDark ? 'bg-[#151518] text-zinc-200' : 'bg-white text-gray-900'
       }`}
     >
       {/* Kanban Board Columns */}
-      <div className={`grid gap-6 px-8 py-6 items-start min-w-[960px] ${
-        visibleColumns.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-3'
+      <div className={`grid gap-4 sm:gap-5 lg:gap-6 px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 pb-8 items-start ${
+        visibleColumns.length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
       }`}>
         {visibleColumns.map((col) => {
           const isColumnHovered = dragOverColId === col.id && draggingCardId !== null

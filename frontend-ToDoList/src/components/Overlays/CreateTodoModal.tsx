@@ -125,9 +125,9 @@ export const CreateTodoModal: React.FC<CreateTodoModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs select-none p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs select-none p-3 sm:p-4">
       <div
-        className="w-full max-w-md bg-white dark:bg-[#18181B] rounded-2xl p-6 shadow-2xl border border-gray-100 dark:border-white/10 relative animate-in fade-in zoom-in-95 duration-150 text-gray-900 dark:text-white"
+        className="w-full max-w-md max-h-[90dvh] overflow-y-auto custom-scrollbar bg-white dark:bg-[#18181B] rounded-2xl p-4 sm:p-6 shadow-2xl border border-gray-100 dark:border-white/10 relative animate-in fade-in zoom-in-95 duration-150 text-gray-900 dark:text-white"
         role="dialog"
       >
         {/* KATA KUNCI: MODAL CREATE TODO - Popup tambah tugas baru dari Sidebar / tombol Add new task */}

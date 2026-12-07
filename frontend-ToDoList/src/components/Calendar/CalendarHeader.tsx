@@ -31,6 +31,7 @@ import {
   Download,
   Sliders,
   BarChart2,
+  PanelLeft,
 } from 'lucide-react'
 import type { AppTheme, CalendarViewMode, MainViewMode } from '../../types'
 import { CURRENT_USER } from '../../data/mockData'
@@ -62,6 +63,8 @@ interface CalendarHeaderProps {
   unreadNotificationCount?: number
   onUnreadCountChange?: (count: number) => void
   onExportData?: () => void
+  showSidebarToggle?: boolean
+  onToggleMobileSidebar?: () => void
 }
 
 const FILTER_OPTIONS = [
@@ -100,6 +103,8 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
   unreadNotificationCount = 2,
   onUnreadCountChange,
   onExportData,
+  showSidebarToggle = false,
+  onToggleMobileSidebar,
 }) => {
   const isDark = theme === 'dark'
 
@@ -157,60 +162,77 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
 
   return (
     <header
-      className={`px-8 pt-7 select-none transition-colors ${
+      className={`px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8 lg:pt-7 select-none transition-colors shrink-0 ${
         isDark ? 'bg-[#151518] text-white' : 'bg-white text-gray-900'
       }`}
     >
       {/* 1. BARIS ATAS HEADER: Sapaan User & Tombol Aksi Kanan */}
-      <div className="flex items-center justify-between">
-        {/* KATA KUNCI: HEADER SAPAAN USER - Menampilkan sapaan Welcome back + username akun login */}
-        <h1 className={`text-xl font-bold tracking-tight flex items-center gap-1.5 ${
-          isDark ? 'text-white' : 'text-gray-900'
-        }`}>
-          <span>Welcome back, {userName}</span>
-          <span className="text-xl">👋</span>
-        </h1>
-
-        {/* Kanan: Toggle Tema, Search, Lonceng Notifikasi, Tanggal & Jam Real-Time, Avatar Profil */}
-        <div className="flex items-center gap-3 sm:gap-4">
-          {/* Saklar Tema Light/Dark: muncul otomatis di header saat sidebar kedua tersembunyi */}
-          {currentMainView !== 'kanban' && (
-            <div
-              className={`p-1 rounded-full grid grid-cols-2 text-xs transition-all duration-300 animate-in fade-in zoom-in-95 ${
-                isDark ? 'bg-zinc-900 border border-zinc-800' : 'bg-gray-100'
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {showSidebarToggle && onToggleMobileSidebar && (
+            /* KATA KUNCI: BUTTON SIDEBAR MOBILE - Buka panel Projects/Filter di layar Mobile & Tablet */
+            <button
+              type="button"
+              onClick={onToggleMobileSidebar}
+              aria-label="Buka panel proyek"
+              title="Projects & Filter"
+              className={`lg:hidden w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                isDark
+                  ? 'border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100'
               }`}
             >
-              {/* KATA KUNCI: BUTTON TEMA LIGHT HEADER - Pill pemilih Mode Terang di header kanan */}
-              <button
-                type="button"
-                onClick={() => onToggleTheme('light')}
-                className={`flex items-center justify-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-medium text-xs ${
-                  !isDark
-                    ? 'bg-white shadow-xs text-gray-900 font-semibold'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-                title="Light Mode"
-              >
-                <Sun size={12} className={!isDark ? 'text-zinc-900' : 'text-zinc-400'} />
-                <span>Light</span>
-              </button>
-
-              {/* KATA KUNCI: BUTTON TEMA DARK HEADER - Pill pemilih Mode Gelap di header kanan */}
-              <button
-                type="button"
-                onClick={() => onToggleTheme('dark')}
-                className={`flex items-center justify-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer font-medium text-xs ${
-                  isDark
-                    ? 'bg-zinc-800 shadow-xs text-white font-semibold'
-                    : 'text-gray-500 hover:text-gray-900'
-                }`}
-                title="Dark Mode"
-              >
-                <Moon size={12} className={isDark ? 'text-white' : 'text-gray-500'} />
-                <span>Dark</span>
-              </button>
-            </div>
+              <PanelLeft size={16} />
+            </button>
           )}
+
+          {/* KATA KUNCI: HEADER SAPAAN USER - Menampilkan sapaan Welcome back + username akun login */}
+          <h1 className={`text-base sm:text-xl font-bold tracking-tight flex items-center gap-1.5 min-w-0 ${
+            isDark ? 'text-white' : 'text-gray-900'
+          }`}>
+            <span className="truncate">Welcome back, {userName}</span>
+            <span className="text-base sm:text-xl shrink-0">👋</span>
+          </h1>
+        </div>
+
+        {/* Kanan: Toggle Tema, Search, Lonceng Notifikasi, Tanggal & Jam Real-Time, Avatar Profil */}
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          {/* Saklar Tema Light/Dark: selalu tersedia di Mobile/Tablet, serta di Desktop luar Kanban */}
+          <div
+            className={`p-1 rounded-full grid-cols-2 text-xs transition-all duration-300 animate-in fade-in zoom-in-95 ${
+              currentMainView !== 'kanban' ? 'grid' : 'grid lg:hidden'
+            } ${isDark ? 'bg-zinc-900 border border-zinc-800' : 'bg-gray-100'}`}
+          >
+            {/* KATA KUNCI: BUTTON TEMA LIGHT HEADER - Pill pemilih Mode Terang di header kanan */}
+            <button
+              type="button"
+              onClick={() => onToggleTheme('light')}
+              className={`flex items-center justify-center gap-1 px-2 sm:px-3 py-1 rounded-full transition-all cursor-pointer font-medium text-[11px] sm:text-xs ${
+                !isDark
+                  ? 'bg-white shadow-xs text-gray-900 font-semibold'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+              title="Light Mode"
+            >
+              <Sun size={12} className={!isDark ? 'text-zinc-900' : 'text-zinc-400'} />
+              <span className="hidden sm:inline">Light</span>
+            </button>
+
+            {/* KATA KUNCI: BUTTON TEMA DARK HEADER - Pill pemilih Mode Gelap di header kanan */}
+            <button
+              type="button"
+              onClick={() => onToggleTheme('dark')}
+              className={`flex items-center justify-center gap-1 px-2 sm:px-3 py-1 rounded-full transition-all cursor-pointer font-medium text-[11px] sm:text-xs ${
+                isDark
+                  ? 'bg-zinc-800 shadow-xs text-white font-semibold'
+                  : 'text-gray-500 hover:text-gray-900'
+              }`}
+              title="Dark Mode"
+            >
+              <Moon size={12} className={isDark ? 'text-white' : 'text-gray-500'} />
+              <span className="hidden sm:inline">Dark</span>
+            </button>
+          </div>
 
           {/* KATA KUNCI: BUTTON SEARCH HEADER - Ikon kaca pembesar untuk buka Command Palette (Ctrl+K) */}
           <button
@@ -221,7 +243,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
               isDark ? 'text-zinc-400 hover:text-white hover:bg-white/5' : 'text-gray-500 hover:text-gray-900 hover:bg-zinc-100'
             }`}
           >
-            <Search size={18} strokeWidth={2} />
+            <Search size={17} strokeWidth={2} />
           </button>
 
           {/* KATA KUNCI: BUTTON NOTIFIKASI LONCENG - Buka/tutup popup daftar notifikasi InboxPopover */}
@@ -236,7 +258,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
                   : 'text-gray-500 hover:text-gray-900 hover:bg-zinc-100'
               }`}
             >
-              <Bell size={18} strokeWidth={2} />
+              <Bell size={17} strokeWidth={2} />
               {unreadNotificationCount > 0 && (
                 <span className={`absolute top-1 right-1 w-2 h-2 rounded-full ring-2 ${
                   isDark ? 'bg-white ring-[#151518]' : 'bg-zinc-900 ring-white'
@@ -260,16 +282,16 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
           <button
             type="button"
             onClick={() => onChangeMainView('calendar')}
-            className={`flex items-center gap-2 text-xs font-medium cursor-pointer transition-colors px-2.5 py-1 rounded-xl border tabular-nums ${
+            className={`flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-medium cursor-pointer transition-colors px-2 sm:px-2.5 py-1 rounded-xl border tabular-nums ${
               isDark
                 ? 'border-white/10 bg-white/5 text-zinc-200 hover:text-white hover:bg-white/10'
                 : 'border-zinc-200 bg-zinc-50 text-zinc-800 hover:bg-zinc-100'
             }`}
             title="Waktu Real-Time • Klik untuk buka kalender"
           >
-            <CalendarIcon size={14} className={isDark ? 'text-zinc-400' : 'text-zinc-500'} />
-            <span className="font-semibold">{formattedLiveDate}</span>
-            <span className="text-[10px] text-zinc-400 font-mono tracking-tight">{formattedLiveTime}</span>
+            <CalendarIcon size={13} className={isDark ? 'text-zinc-400' : 'text-zinc-500'} />
+            <span className="font-semibold hidden sm:inline">{formattedLiveDate}</span>
+            <span className="text-[10px] text-zinc-400 font-mono tracking-tight hidden md:inline">{formattedLiveTime}</span>
           </button>
 
           {/* KATA KUNCI: BUTTON AVATAR PROFIL HEADER - Klik foto/inisial profil di pojok kanan untuk buka My Profile */}
@@ -277,7 +299,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
             type="button"
             title="Buka Halaman Profil"
             onClick={() => onChangeMainView('profile')}
-            className={`w-9 h-9 rounded-full overflow-hidden border transition-all cursor-pointer shrink-0 flex items-center justify-center ${
+            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border transition-all cursor-pointer shrink-0 flex items-center justify-center ${
               isDark ? 'border-white/20 hover:ring-2 hover:ring-white/40' : 'border-gray-200 hover:ring-2 hover:ring-gray-300'
             }`}
           >
@@ -298,17 +320,17 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
 
       {/* 2. SUB-BAR NAVIGASI & KONTROL PAPAN KANBAN */}
       <div
-        className={`flex justify-between items-center border-b mt-6 pb-3 relative ${
+        className={`flex flex-wrap justify-between items-center gap-y-2.5 gap-x-3 border-b mt-4 sm:mt-6 pb-3 relative ${
           isDark ? 'border-white/10' : 'border-gray-100'
         }`}
       >
         {/* Kiri: Tab Aktif "Board view" & Dropdown "+ Add view" */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 sm:gap-6">
           {/* KATA KUNCI: BUTTON TAB BOARD VIEW - Kembali ke tampilan utama Papan Kanban */}
           <button
             type="button"
             onClick={() => onChangeMainView('kanban')}
-            className={`flex items-center gap-2 text-sm font-semibold transition-all cursor-pointer pb-3 -mb-3 ${
+            className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer pb-3 -mb-3 ${
               currentMainView === 'kanban'
                 ? isDark
                   ? 'border-b-2 border-white text-white'
@@ -328,7 +350,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
             <button
               type="button"
               onClick={() => setIsAddViewDropdownOpen((prev) => !prev)}
-              className={`text-sm font-medium flex items-center gap-1 cursor-pointer transition-colors pb-3 -mb-3 ${
+              className={`text-xs sm:text-sm font-medium flex items-center gap-1 cursor-pointer transition-colors pb-3 -mb-3 ${
                 isDark ? 'text-zinc-400 hover:text-white' : 'text-gray-400 hover:text-gray-600'
               }`}
             >
@@ -338,7 +360,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
 
             {isAddViewDropdownOpen && (
               <div
-                className={`absolute left-0 top-10 w-52 rounded-2xl p-1.5 shadow-2xl border z-40 animate-in fade-in zoom-in-95 duration-150 ${
+                className={`absolute left-0 top-10 w-52 max-w-[calc(100vw-2rem)] rounded-2xl p-1.5 shadow-2xl border z-40 animate-in fade-in zoom-in-95 duration-150 ${
                   isDark
                     ? 'bg-[#18181B] border-white/10 text-white shadow-2xl'
                     : 'bg-white border-zinc-200/90 text-zinc-900 shadow-xl'
@@ -417,14 +439,14 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
         </div>
 
         {/* Kanan: Filter, Sort, Opsi (...), dan Tombol "New template" */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-4 ml-auto">
           {/* Dropdown Filter Tugas */}
           <div className="relative" ref={filterRef}>
             {/* KATA KUNCI: BUTTON FILTER HEADER - Buka dropdown penyaring kartu Kanban */}
             <button
               type="button"
               onClick={() => setIsFilterDropdownOpen((prev) => !prev)}
-              className={`text-sm font-semibold cursor-pointer transition-colors flex items-center gap-1.5 ${
+              className={`text-xs sm:text-sm font-semibold cursor-pointer transition-colors flex items-center gap-1.5 ${
                 activeFilter !== 'all'
                   ? isDark ? 'text-white' : 'text-zinc-950 font-bold'
                   : isDark ? 'text-zinc-200 hover:text-white' : 'text-gray-800 hover:text-gray-900'
@@ -438,7 +460,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
 
             {isFilterDropdownOpen && (
               <div
-                className={`absolute right-0 top-8 w-56 rounded-2xl p-1.5 shadow-2xl border z-40 animate-in fade-in zoom-in-95 duration-150 ${
+                className={`absolute right-0 top-8 w-56 max-w-[calc(100vw-2rem)] rounded-2xl p-1.5 shadow-2xl border z-40 animate-in fade-in zoom-in-95 duration-150 ${
                   isDark
                     ? 'bg-[#18181B] border-white/10 text-white shadow-2xl'
                     : 'bg-white border-zinc-200/90 text-zinc-900 shadow-xl'
@@ -480,7 +502,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
             <button
               type="button"
               onClick={() => setIsSortDropdownOpen((prev) => !prev)}
-              className={`text-sm cursor-pointer transition-colors flex items-center gap-1.5 ${
+              className={`text-xs sm:text-sm cursor-pointer transition-colors flex items-center gap-1.5 ${
                 activeSort !== 'default'
                   ? isDark ? 'text-white font-semibold' : 'text-zinc-950 font-semibold'
                   : isDark ? 'text-zinc-400 hover:text-white font-medium' : 'text-gray-400 hover:text-gray-600 font-medium'
@@ -591,7 +613,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
           <button
             type="button"
             onClick={onOpenCreateEvent}
-            className={`px-4 py-2 rounded-full text-xs transition-all cursor-pointer shadow-xs font-semibold ${
+            className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs transition-all cursor-pointer shadow-xs font-semibold shrink-0 ${
               isDark
                 ? 'bg-white text-zinc-950 hover:bg-zinc-200 active:scale-95'
                 : 'bg-[#1C1D22] text-white hover:bg-black active:scale-95'

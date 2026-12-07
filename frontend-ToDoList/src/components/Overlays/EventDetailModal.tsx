@@ -79,9 +79,9 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-xs select-none">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-xs select-none p-4">
       <div
-        className="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border border-zinc-100 relative animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-sm max-h-[90dvh] overflow-y-auto bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-100 relative animate-in fade-in zoom-in-95 duration-150"
         role="dialog"
       >
         {/* Top Actions: Delete & Close */}

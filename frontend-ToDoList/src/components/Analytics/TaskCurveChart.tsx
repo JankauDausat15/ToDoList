@@ -163,7 +163,7 @@ export const TaskCurveChart: React.FC<TaskCurveChartProps> = ({
   return (
     <div
       className={`border transition-all select-none ${
-        compact ? 'rounded-2xl p-4 sm:p-5' : 'rounded-3xl p-6'
+        compact ? 'rounded-2xl p-4 sm:p-5' : 'rounded-2xl sm:rounded-3xl p-4 sm:p-6'
       } ${
         isDark
           ? 'bg-[#18181B] border-white/10 text-white shadow-sm'
@@ -224,7 +224,7 @@ export const TaskCurveChart: React.FC<TaskCurveChartProps> = ({
 
           {/* Tab Switcher: Mingguan / Bulanan / Tahunan */}
           <div
-            className={`p-1 rounded-full grid grid-cols-3 ${
+            className={`p-1 rounded-full grid grid-cols-3 w-full sm:w-auto ${
               compact ? 'text-[11px]' : 'text-xs'
             } ${isDark ? 'bg-zinc-900 border border-zinc-800' : 'bg-zinc-100'}`}
           >
@@ -293,7 +293,7 @@ export const TaskCurveChart: React.FC<TaskCurveChartProps> = ({
           <svg
             viewBox={`0 0 ${SVG_W} ${SVG_H}`}
             className={`w-full overflow-visible ${
-              compact ? 'h-[165px]' : 'min-w-[560px] h-[225px]'
+              compact ? 'h-[165px]' : 'min-w-[460px] sm:min-w-[560px] h-[200px] sm:h-[225px]'
             }`}
             role="img"
             aria-label="Diagram Kurva Rekap Tugas"

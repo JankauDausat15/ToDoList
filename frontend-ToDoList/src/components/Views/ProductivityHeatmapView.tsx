@@ -94,15 +94,15 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
 
   return (
     <div
-      className={`flex-1 overflow-y-auto p-6 md:p-8 select-none transition-colors ${
+      className={`flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pb-8 select-none transition-colors ${
         isDark ? 'bg-[#101012] text-zinc-200' : 'bg-[#FAFAFA] text-zinc-800'
       }`}
     >
       <div className="max-w-4xl mx-auto space-y-5">
         {/* 4 Stat Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <div
-            className={`p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
+            className={`p-3.5 sm:p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
               isDark ? 'bg-[#18181B] border-white/[0.08]' : 'bg-white border-zinc-200/80'
             }`}
           >
@@ -110,7 +110,7 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
               <CheckCircle2 size={13} className="text-zinc-700 dark:text-zinc-300" />
               <span>Tugas Selesai</span>
             </div>
-            <div className="text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
+            <div className="text-xl sm:text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
               {isNewUser ? '0' : '148'}
             </div>
             <span className="text-[10px] text-zinc-600 dark:text-zinc-300 font-semibold bg-zinc-100 dark:bg-white/10 px-2 py-0.5 rounded-full inline-block mt-1">
@@ -119,7 +119,7 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
           </div>
 
           <div
-            className={`p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
+            className={`p-3.5 sm:p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
               isDark ? 'bg-[#18181B] border-white/[0.08]' : 'bg-white border-zinc-200/80'
             }`}
           >
@@ -127,7 +127,7 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
               <Clock size={13} className="text-zinc-700 dark:text-zinc-300" />
               <span>Jam Fokus</span>
             </div>
-            <div className="text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
+            <div className="text-xl sm:text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
               {isNewUser ? '0j' : '64.5j'}
             </div>
             <span className="text-[10px] text-zinc-600 dark:text-zinc-300 font-semibold bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full inline-block mt-1">
@@ -136,7 +136,7 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
           </div>
 
           <div
-            className={`p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
+            className={`p-3.5 sm:p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
               isDark ? 'bg-[#18181B] border-white/[0.08]' : 'bg-white border-zinc-200/80'
             }`}
           >
@@ -144,7 +144,7 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
               <Flame size={13} className="text-zinc-700 dark:text-zinc-300" />
               <span>Streak Aktif</span>
             </div>
-            <div className="text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
+            <div className="text-xl sm:text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
               {isNewUser ? '0 Hari' : '5 Hari'}
             </div>
             <span className="text-[10px] text-zinc-600 dark:text-zinc-300 font-semibold bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full inline-block mt-1">
@@ -153,7 +153,7 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
           </div>
 
           <div
-            className={`p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
+            className={`p-3.5 sm:p-4 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
               isDark ? 'bg-[#18181B] border-white/[0.08]' : 'bg-white border-zinc-200/80'
             }`}
           >
@@ -161,7 +161,7 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
               <Award size={13} className="text-zinc-700 dark:text-zinc-300" />
               <span>Peringkat</span>
             </div>
-            <div className="text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
+            <div className="text-xl sm:text-2xl font-bold mt-1 tracking-tight text-zinc-900 dark:text-zinc-100">
               {isNewUser ? 'Akun Baru' : 'Top 5%'}
             </div>
             <span className="text-[10px] text-zinc-600 dark:text-zinc-300 font-semibold bg-zinc-100 dark:bg-white/10 px-2 py-0.5 rounded-full inline-block mt-1">
@@ -172,11 +172,11 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
 
         {/* KATA KUNCI: KALENDER HEATMAP PRODUKTIVITAS - Kartu grafik aktivitas semester 16 minggu */}
         <div
-          className={`p-6 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] relative ${
+          className={`p-4 sm:p-6 rounded-2xl border shadow-[0_2px_8px_rgba(0,0,0,0.03)] relative ${
             isDark ? 'bg-[#18181B] border-white/[0.08]' : 'bg-white border-zinc-200/80'
           }`}
         >
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
               Aktivitas Semester (16 Minggu)
             </span>
@@ -195,17 +195,9 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
             </div>
           </div>
 
-          {/* Month labels */}
-          <div className="flex text-[10px] font-semibold text-zinc-400 pl-8 mb-2 gap-12">
-            <span>Agustus</span>
-            <span>September</span>
-            <span>Oktober</span>
-            <span>November</span>
-          </div>
-
-          {/* Grid */}
+          {/* Grid dengan label bulan sinkron & aman untuk layar sempit */}
           <div className="flex gap-1.5 items-start">
-            <div className="flex flex-col gap-1.5 text-[9px] font-semibold text-slate-400 pr-1 select-none">
+            <div className="flex flex-col gap-1.5 text-[9px] font-semibold text-slate-400 pr-1 select-none pt-5">
               {dayLabels.map((label, idx) => (
                 <div key={idx} className="h-3.5 flex items-center justify-end">
                   {label}
@@ -213,28 +205,39 @@ export const ProductivityHeatmapView: React.FC<ProductivityHeatmapViewProps> = (
               ))}
             </div>
 
-            <div className="flex gap-1.5 overflow-x-auto custom-scrollbar pb-2">
-              {heatmapData.map((week, wIdx) => (
-                <div key={wIdx} className="flex flex-col gap-1.5">
-                  {week.map((day, dIdx) => {
-                    let cellColor = isDark ? 'bg-white/[0.06]' : 'bg-slate-200'
-
-                    if (day.level === 1) cellColor = 'bg-emerald-900/80 border border-emerald-700/50'
-                    else if (day.level === 2) cellColor = 'bg-emerald-600'
-                    else if (day.level === 3) cellColor = 'bg-emerald-400 shadow-xs'
-                    else if (day.level === 4) cellColor = 'bg-emerald-300 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
-
-                    return (
-                      <div
-                        key={dIdx}
-                        onMouseEnter={() => setHoveredDay(day)}
-                        onMouseLeave={() => setHoveredDay(null)}
-                        className={`w-3.5 h-3.5 rounded-[3px] ${cellColor} transition-transform duration-100 cursor-pointer hover:scale-130`}
-                      />
-                    )
-                  })}
+            <div className="flex-1 overflow-x-auto custom-scrollbar pb-2">
+              <div className="w-max">
+                <div className="flex justify-between text-[10px] font-semibold text-zinc-400 mb-2 pr-4">
+                  <span>Agustus</span>
+                  <span>September</span>
+                  <span>Oktober</span>
+                  <span>November</span>
                 </div>
-              ))}
+
+                <div className="flex gap-1.5">
+                  {heatmapData.map((week, wIdx) => (
+                    <div key={wIdx} className="flex flex-col gap-1.5">
+                      {week.map((day, dIdx) => {
+                        let cellColor = isDark ? 'bg-white/[0.06]' : 'bg-slate-200'
+
+                        if (day.level === 1) cellColor = 'bg-emerald-900/80 border border-emerald-700/50'
+                        else if (day.level === 2) cellColor = 'bg-emerald-600'
+                        else if (day.level === 3) cellColor = 'bg-emerald-400 shadow-xs'
+                        else if (day.level === 4) cellColor = 'bg-emerald-300 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
+
+                        return (
+                          <div
+                            key={dIdx}
+                            onMouseEnter={() => setHoveredDay(day)}
+                            onMouseLeave={() => setHoveredDay(null)}
+                            className={`w-3.5 h-3.5 rounded-[3px] ${cellColor} transition-transform duration-100 cursor-pointer hover:scale-130`}
+                          />
+                        )
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 

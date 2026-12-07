@@ -657,13 +657,13 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
 
   return (
     <div
-      className={`flex-1 overflow-y-auto px-6 py-6 md:px-8 select-none transition-colors animate-in fade-in duration-200 ${
+      className={`flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 pb-8 select-none transition-colors animate-in fade-in duration-200 ${
         isDark ? 'bg-[#101012] text-zinc-100' : 'bg-[#FAFAFA] text-zinc-900'
       }`}
     >
-      <div className="max-w-7xl mx-auto space-y-5 h-full flex flex-col">
+      <div className="max-w-7xl mx-auto space-y-4 sm:space-y-5 lg:h-full flex flex-col">
         {/* Header Halaman Kalender: Judul & Tombol "+ New Task / Event" */}
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-200/70 dark:border-white/5 shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-200/70 dark:border-white/5 shrink-0">
           <div>
             <h2 className={`text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-zinc-900'}`}>
               Calendar
@@ -730,7 +730,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
               placeholder="Nama kegiatan / judul event..."
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
-              className={`flex-1 min-w-[200px] text-xs px-3 py-1.5 rounded-xl border outline-none ${
+              className={`w-full sm:flex-1 sm:min-w-[200px] text-xs px-3 py-1.5 rounded-xl border outline-none ${
                 isDark ? 'bg-zinc-900 border-zinc-700 text-white' : 'bg-white border-zinc-200 text-zinc-900'
               }`}
             />
@@ -741,7 +741,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
               placeholder="Waktu (e.g. 10:00 AM - 11:30 AM)"
               value={quickTime}
               onChange={(e) => setQuickTime(e.target.value)}
-              className={`text-xs px-3 py-1.5 rounded-xl border outline-none w-48 ${
+              className={`text-xs px-3 py-1.5 rounded-xl border outline-none w-full sm:w-48 ${
                 isDark ? 'bg-zinc-900 border-zinc-700 text-white' : 'bg-white border-zinc-200 text-zinc-900'
               }`}
             />
@@ -777,10 +777,10 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
         )}
 
         {/* Layout Utama 2 Kolom: Kiri Pemilih Kalender Bulanan (5 col) + Kanan Full Kalender Kotak-Kotak (7 col) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1 min-h-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch flex-1 lg:min-h-0">
           {/* KOLOM KIRI: KATA KUNCI: KALENDER GRID BULANAN - Pemilih tanggal bulanan bergaya monokrom */}
           <div
-            className={`lg:col-span-5 rounded-2xl p-6 transition-all border flex flex-col justify-between ${
+            className={`lg:col-span-5 rounded-2xl p-4 sm:p-6 transition-all border flex flex-col justify-between ${
               isDark
                 ? 'bg-[#18181B] border-white/10 shadow-sm'
                 : 'bg-white border-zinc-200/80 shadow-xs'
@@ -933,7 +933,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
           {/* KOLOM KANAN (FULL KALENDER KOTAK-KOTAK): MINGGUAN, BULANAN, & TAHUNAN */}
           {/* KATA KUNCI: PANEL FULL KALENDER KANAN - Kotak-kotak kalender Mingguan, Bulanan, & Tahunan tersinkron dashboard */}
           <div
-            className={`lg:col-span-7 rounded-2xl p-6 border flex flex-col min-h-[540px] lg:max-h-[calc(100vh-195px)] transition-all ${
+            className={`lg:col-span-7 rounded-2xl p-4 sm:p-6 border flex flex-col min-h-[420px] lg:min-h-[540px] lg:max-h-[calc(100vh-195px)] transition-all ${
               isDark
                 ? 'bg-[#18181B] border-white/10 shadow-sm'
                 : 'bg-white border-zinc-200/80 shadow-xs'
@@ -942,7 +942,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
             {/* Header Panel Kanan + Tombol Switch Mingguan / Bulanan / Tahunan */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-100 dark:border-white/5 shrink-0">
               <div>
-                <h3 className={`text-[16px] font-bold tracking-tight ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                <h3 className={`text-[15px] sm:text-[16px] font-bold tracking-tight ${isDark ? 'text-white' : 'text-zinc-900'}`}>
                   {periodMode === 'weekly'
                     ? `Kalender Mingguan • ${weekRangeLabel}`
                     : periodMode === 'monthly'
@@ -960,7 +960,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
 
               {/* KATA KUNCI: TAB KALENDER KANAN MINGGUAN BULANAN TAHUNAN - Switcher kotak kalender kanan */}
               <div
-                className={`p-1 rounded-full grid grid-cols-3 text-xs shrink-0 ${
+                className={`p-1 rounded-full grid grid-cols-3 text-xs shrink-0 w-full sm:w-auto ${
                   isDark ? 'bg-zinc-900 border border-zinc-800' : 'bg-zinc-100'
                 }`}
               >
@@ -1079,7 +1079,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                 <>
                   {/* Kotak Horizontal 7 Hari (Sen – Min) */}
                   {/* KATA KUNCI: KOTAK STRIP 7 HARI MINGGUAN - Pilih tanggal spesifik di minggu aktif */}
-                  <div className="grid grid-cols-7 gap-2">
+                  <div className="grid grid-cols-7 gap-1 sm:gap-2">
                     {weekDates.map((slotDate, idx) => {
                       const isDaySelected = isSameLocalDate(slotDate, selectedCalendarDate)
                       const isSlotToday = isSameLocalDate(slotDate, realNow)
@@ -1092,7 +1092,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                           key={slotDate.toISOString()}
                           type="button"
                           onClick={() => jumpToDate(slotDate)}
-                          className={`rounded-xl py-2.5 px-1.5 border flex flex-col items-center justify-center transition-all cursor-pointer ${
+                          className={`rounded-xl py-2 sm:py-2.5 px-0.5 sm:px-1.5 border flex flex-col items-center justify-center transition-all cursor-pointer ${
                             isDaySelected
                               ? isDark
                                 ? 'bg-white text-zinc-950 border-white shadow-sm'
@@ -1103,7 +1103,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                           }`}
                         >
                           <span
-                            className={`text-[10px] font-semibold ${
+                            className={`text-[9px] sm:text-[10px] font-semibold ${
                               isDaySelected
                                 ? isDark ? 'text-zinc-600' : 'text-zinc-300'
                                 : 'text-zinc-400'
@@ -1111,7 +1111,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                           >
                             {INDONESIAN_SHORT_DAYS_MON[idx]}
                           </span>
-                          <span className="text-sm font-bold tabular-nums mt-0.5">
+                          <span className="text-xs sm:text-sm font-bold tabular-nums mt-0.5">
                             {slotDate.getDate()}
                           </span>
                           <span

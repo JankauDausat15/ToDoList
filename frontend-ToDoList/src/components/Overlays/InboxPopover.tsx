@@ -109,7 +109,7 @@ export const InboxPopover: React.FC<InboxPopoverProps> = ({
     <div
       role="dialog"
       aria-label="Workspace Notifications"
-      className={`absolute -right-16 sm:-right-24 top-10 w-[330px] rounded-2xl p-4 shadow-2xl z-50 select-none font-sans antialiased border transition-all animate-in fade-in zoom-in-95 duration-150 ${
+      className={`absolute right-0 sm:-right-24 top-10 w-[min(330px,calc(100vw-2rem))] rounded-2xl p-4 shadow-2xl z-50 select-none font-sans antialiased border transition-all animate-in fade-in zoom-in-95 duration-150 ${
         isDark
           ? 'bg-[#18181B] border-white/10 text-white shadow-[0_20px_50px_rgba(0,0,0,0.8)]'
           : 'bg-white border-zinc-200/90 text-zinc-900 shadow-xl'

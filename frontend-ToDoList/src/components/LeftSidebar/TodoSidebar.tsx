@@ -56,6 +56,8 @@ interface TodoSidebarProps {
   selectedDayNumber?: string
   onSelectDate?: (dayNum: string) => void
   isVisible?: boolean
+  isMobileOpen?: boolean
+  onCloseMobile?: () => void
   activeProject?: string
   onSelectProject?: (project: string) => void
   activeTaskFilter?: string
@@ -98,6 +100,8 @@ export const TodoSidebar: React.FC<TodoSidebarProps> = ({
   theme = 'light',
   onToggleTheme,
   isVisible = true,
+  isMobileOpen = false,
+  onCloseMobile,
   activeProject = 'all',
   onSelectProject,
   activeTaskFilter = 'all',
@@ -189,47 +193,80 @@ export const TodoSidebar: React.FC<TodoSidebarProps> = ({
   }
 
   return (
-    <aside
-      className={`h-full select-none transition-all duration-300 ease-in-out shrink-0 flex flex-col justify-between overflow-hidden relative ${
-        isVisible
-          ? 'w-[250px] p-6 opacity-100 border-r'
-          : 'w-0 p-0 opacity-0 border-r-0 pointer-events-none'
-      } ${
-        isDark
-          ? 'bg-[#151518] text-zinc-200 border-white/5'
-          : 'bg-white text-gray-900 border-gray-100'
-      }`}
-      aria-label="Secondary Sidebar"
-    >
-      <div className="w-[202px] flex flex-col justify-between h-full">
-        {/* Top Section: Header & Tree Navigation */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar pr-1">
-          {/* Header Sidebar: Judul "Projects", Nama User Login, dan Tombol (+) Tambah Tugas */}
-          <div className="flex items-center justify-between pb-5">
-            <div>
-              <h2 className={`text-2xl font-bold tracking-tight leading-tight ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                Projects
-              </h2>
-              {userName && (
-                <p className="text-[11px] text-zinc-400 dark:text-zinc-500 truncate max-w-[150px] font-medium leading-tight mt-0.5">
-                  {userName}
-                </p>
-              )}
+    <>
+      {/* Backdrop mobile/tablet drawer */}
+      {isMobileOpen && (
+        <div
+          onClick={onCloseMobile}
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 lg:hidden animate-in fade-in duration-150"
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`h-full select-none transition-all duration-300 ease-in-out shrink-0 flex-col justify-between overflow-hidden ${
+          isMobileOpen
+            ? 'fixed inset-y-0 left-0 md:left-[68px] z-50 w-[275px] max-w-[85vw] p-6 opacity-100 border-r shadow-2xl flex'
+            : 'hidden lg:flex relative'
+        } ${
+          isVisible
+            ? 'lg:w-[250px] lg:p-6 lg:opacity-100 lg:border-r lg:shadow-none'
+            : 'lg:w-0 lg:p-0 lg:opacity-0 lg:border-r-0 lg:pointer-events-none'
+        } ${
+          isDark
+            ? 'bg-[#151518] text-zinc-200 border-white/5'
+            : 'bg-white text-gray-900 border-gray-100'
+        }`}
+        aria-label="Secondary Sidebar"
+      >
+        <div className="w-full lg:w-[202px] flex flex-col justify-between h-full">
+          {/* Top Section: Header & Tree Navigation */}
+          <div className="flex-1 overflow-y-auto custom-scrollbar pr-1">
+            {/* Header Sidebar: Judul "Projects", Nama User Login, dan Tombol (+) Tambah Tugas */}
+            <div className="flex items-center justify-between pb-5 gap-2">
+              <div className="min-w-0">
+                <h2 className={`text-2xl font-bold tracking-tight leading-tight ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                  Projects
+                </h2>
+                {userName && (
+                  <p className="text-[11px] text-zinc-400 dark:text-zinc-500 truncate max-w-[150px] font-medium leading-tight mt-0.5">
+                    {userName}
+                  </p>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {/* KATA KUNCI: BUTTON SIDEBAR TAMBAH TUGAS - Tombol + di sidebar kiri untuk buka modal Create New Task */}
+                <button
+                  type="button"
+                  title="Tambah Tugas / Proyek Baru"
+                  onClick={() => {
+                    onCloseMobile?.()
+                    onOpenCreateTodoModal?.()
+                  }}
+                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                    isDark
+                      ? 'bg-zinc-800 text-white hover:bg-zinc-700'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
+                  }`}
+                >
+                  <Plus size={14} strokeWidth={2.4} />
+                </button>
+                {onCloseMobile && (
+                  <button
+                    type="button"
+                    aria-label="Tutup panel proyek"
+                    onClick={onCloseMobile}
+                    className={`lg:hidden w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                      isDark
+                        ? 'bg-zinc-800 text-zinc-300 hover:text-white'
+                        : 'bg-gray-100 text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
             </div>
-            {/* KATA KUNCI: BUTTON SIDEBAR TAMBAH TUGAS - Tombol + di sidebar kiri untuk buka modal Create New Task */}
-            <button
-              type="button"
-              title="Tambah Tugas / Proyek Baru"
-              onClick={onOpenCreateTodoModal}
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                isDark
-                  ? 'bg-zinc-800 text-white hover:bg-zinc-700'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
-              }`}
-            >
-              <Plus size={14} strokeWidth={2.4} />
-            </button>
-          </div>
 
           {/* Menu Pohon (Tree Navigation) berbentuk Accordion Buka-Tutup */}
           <div className="space-y-4">
@@ -716,6 +753,8 @@ export const TodoSidebar: React.FC<TodoSidebarProps> = ({
           </div>
         </div>
       )}
+      {/* Bottom Section & Modals */}
     </aside>
+    </>
   )
 }

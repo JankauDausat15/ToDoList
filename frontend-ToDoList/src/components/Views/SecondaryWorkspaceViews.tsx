@@ -41,15 +41,15 @@ export const CloudSyncView: React.FC<{ theme?: AppTheme; isNewUser?: boolean }> 
 
   return (
     <div
-      className={`flex-1 overflow-y-auto p-8 select-none transition-colors ${
+      className={`flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-8 select-none transition-colors ${
         isDark ? 'bg-[#151518] text-white' : 'bg-[#FAFAFA] text-gray-900'
       }`}
     >
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-white/5">
+      <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100 dark:border-white/5">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-              Cloud Sync & Backup
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+              Cloud Sync &amp; Backup
             </h2>
             <p className="text-xs text-gray-400 mt-0.5">
               Real-time synchronization across devices and cloud backup
@@ -61,7 +61,7 @@ export const CloudSyncView: React.FC<{ theme?: AppTheme; isNewUser?: boolean }> 
             type="button"
             onClick={handleSync}
             disabled={isSyncing}
-            className="bg-[#1C1D22] text-white hover:bg-black px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 shadow-xs cursor-pointer transition-colors"
+            className="self-start sm:self-auto bg-[#1C1D22] text-white hover:bg-black px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 shadow-xs cursor-pointer transition-colors"
           >
             <RefreshCw size={13} className={isSyncing ? 'animate-spin' : ''} />
             <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
@@ -70,7 +70,7 @@ export const CloudSyncView: React.FC<{ theme?: AppTheme; isNewUser?: boolean }> 
 
         {/* Sync Status Banner */}
         <div
-          className={`p-6 rounded-2xl border transition-all flex items-center justify-between ${
+          className={`p-4 sm:p-6 rounded-2xl border transition-all flex items-center justify-between ${
             isDark
               ? 'bg-[#18181B] border-white/10 shadow-sm'
               : 'bg-white border-gray-100 shadow-sm'
@@ -155,13 +155,13 @@ export const RoadmapView: React.FC<{ theme?: AppTheme; isNewUser?: boolean }> = 
 
   return (
     <div
-      className={`flex-1 overflow-y-auto p-8 select-none transition-colors ${
+      className={`flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-8 select-none transition-colors ${
         isDark ? 'bg-[#151518] text-white' : 'bg-[#FAFAFA] text-gray-900'
       }`}
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
         <div className="pb-2 border-b border-gray-100 dark:border-white/5">
-          <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
             Project Roadmap
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
@@ -227,14 +227,14 @@ export const SettingsView: React.FC<{ theme?: AppTheme; onToggleTheme?: () => vo
 
   return (
     <div
-      className={`flex-1 overflow-y-auto p-8 select-none transition-colors ${
+      className={`flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-8 select-none transition-colors ${
         isDark ? 'bg-[#151518] text-white' : 'bg-[#FAFAFA] text-gray-900'
       }`}
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
         <div className="pb-2 border-b border-gray-100 dark:border-white/5">
-          <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-            Preferences & Settings
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+            Preferences &amp; Settings
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
             Configure application theme, notifications, and security
@@ -245,7 +245,7 @@ export const SettingsView: React.FC<{ theme?: AppTheme; onToggleTheme?: () => vo
           {/* KATA KUNCI: BUTTON TOGGLE TEMA SETTINGS - Kartu Appearance di Settings untuk ganti Mode Terang/Gelap */}
           <div
             onClick={onToggleTheme}
-            className={`p-5 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${
+            className={`p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
               isDark ? 'bg-[#18181B] border-white/10' : 'bg-white border-gray-100 hover:border-gray-200 shadow-xs'
             }`}
           >

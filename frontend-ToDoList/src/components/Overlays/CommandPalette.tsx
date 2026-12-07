@@ -244,7 +244,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/50 dark:bg-black/75 backdrop-blur-xs select-none transition-all"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-black/50 dark:bg-black/75 backdrop-blur-xs select-none transition-all"
       onClick={onClose}
     >
       <div

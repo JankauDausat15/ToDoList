@@ -41,9 +41,9 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs select-none">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs select-none p-4">
       <div
-        className="w-full max-w-lg bg-[#161619] border border-white/10 rounded-3xl p-6 shadow-2xl text-white animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-[#161619] border border-white/10 rounded-3xl p-4 sm:p-6 shadow-2xl text-white animate-in fade-in zoom-in-95 duration-150"
         role="dialog"
       >
         <div className="flex items-center justify-between pb-3.5 border-b border-white/10">

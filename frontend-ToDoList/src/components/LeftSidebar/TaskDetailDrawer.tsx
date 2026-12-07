@@ -106,10 +106,10 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
     <div
       role="dialog"
       aria-label="Task Details"
-      className="fixed inset-y-0 right-0 w-[420px] bg-white dark:bg-[#18181B] border-l border-gray-100 dark:border-white/10 z-50 text-gray-900 dark:text-white shadow-2xl flex flex-col select-none animate-in slide-in-from-right duration-200"
+      className="fixed inset-y-0 right-0 w-full sm:w-[420px] max-w-full bg-white dark:bg-[#18181B] border-l border-gray-100 dark:border-white/10 z-50 text-gray-900 dark:text-white shadow-2xl flex flex-col select-none animate-in slide-in-from-right duration-200"
     >
       {/* KATA KUNCI: MODAL DETAIL TUGAS - Panel geser kanan TaskDetailDrawer untuk edit detail & slider progress */}
-      <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-white/10 shrink-0">
+      <div className="flex items-center justify-between p-4 sm:p-5 border-b border-gray-100 dark:border-white/10 shrink-0">
         <div className="flex items-center gap-2.5">
           {/* KATA KUNCI: BUTTON CHECKLIST SELESAI DRAWER - Centang untuk tandai tugas selesai / belum */}
           <button
@@ -156,7 +156,7 @@ export const TaskDetailDrawer: React.FC<TaskDetailDrawerProps> = ({
       </div>
 
       {/* Isi Konten Panel Detail Tugas */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-5 sm:space-y-6">
         {/* KATA KUNCI: INPUT JUDUL TUGAS DRAWER - Edit judul tugas secara langsung di panel detail (auto-save ke MySQL) */}
         <div>
           <input

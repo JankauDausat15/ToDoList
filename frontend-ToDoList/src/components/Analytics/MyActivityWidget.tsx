@@ -96,7 +96,7 @@ export const MyActivityWidget: React.FC<MyActivityWidgetProps> = ({
 
   return (
     <div
-      className={`p-6 rounded-3xl w-full max-w-[390px] select-none relative font-sans antialiased transition-all duration-200 border ${
+      className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl w-full lg:max-w-[390px] select-none relative font-sans antialiased transition-all duration-200 border ${
         isDark
           ? 'bg-[#18181B] border-white/10 text-white shadow-2xl'
           : 'bg-white border-zinc-200/80 text-zinc-900 shadow-sm'

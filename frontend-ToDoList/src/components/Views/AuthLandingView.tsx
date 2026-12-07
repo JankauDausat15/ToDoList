@@ -169,7 +169,7 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
 
   return (
     <div
-      className={`relative w-full min-h-screen bg-[#09090B] text-white flex flex-col justify-between font-sans antialiased select-none overflow-x-hidden transition-all duration-500 ease-in-out ${
+      className={`relative w-full min-h-dvh bg-[#09090B] text-white flex flex-col justify-between font-sans antialiased select-none overflow-x-hidden transition-all duration-500 ease-in-out ${
         isLoggingIn ? 'scale-[0.98] opacity-0 blur-[1px]' : 'scale-100 opacity-100'
       }`}
     >
@@ -189,9 +189,9 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
       <div className="fixed top-1/2 -right-40 -translate-y-1/2 w-[600px] h-[600px] bg-zinc-700/10 rounded-full blur-[140px] pointer-events-none z-0" />
 
       {/* 2. BAR NAVIGASI ATAS (HEADER MENU) */}
-      <header className="h-20 px-8 lg:px-12 flex items-center justify-between shrink-0 relative z-20">
+      <header className="h-16 sm:h-20 px-4 sm:px-8 lg:px-12 flex items-center justify-between shrink-0 relative z-20">
         {/* Tautan Menu Kiri: FEATURES dan WORKFLOW */}
-        <div className="flex items-center gap-8 lg:gap-12">
+        <div className="hidden sm:flex items-center gap-6 lg:gap-12">
           {/* KATA KUNCI: BUTTON HEADER FEATURES - Menu navigasi atas "FEATURES" di halaman login (memutar suara klik) */}
           <button
             type="button"
@@ -211,7 +211,7 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
         </div>
 
         {/* KATA KUNCI: HEADER LOGO LOGIN - Emblem Bulan Sabit & Sinar Bintang (SVG) */}
-        <div className="flex items-center justify-center cursor-pointer group" onClick={() => soundFX.click()}>
+        <div className="flex items-center justify-center cursor-pointer group mx-auto sm:mx-0" onClick={() => soundFX.click()}>
           <svg
             width="38"
             height="38"
@@ -241,7 +241,7 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
         </div>
 
         {/* Tautan Menu Kanan: PRICING dan ABOUT */}
-        <div className="flex items-center gap-8 lg:gap-12">
+        <div className="hidden sm:flex items-center gap-6 lg:gap-12">
           {/* KATA KUNCI: BUTTON HEADER PRICING - Menu navigasi atas PRICING di halaman login */}
           <button
             type="button"
@@ -262,15 +262,15 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
       </header>
 
       {/* Grid Utama: Kolom Kiri (Form Login/Daftar) & Kolom Kanan (Animasi Orbit) */}
-      <main className="flex-1 flex flex-col lg:flex-row items-center justify-between px-8 lg:px-14 py-4 max-w-[1440px] mx-auto w-full relative z-10 gap-12 lg:gap-8">
+      <main className="flex-1 flex flex-col lg:flex-row items-center justify-between px-4 sm:px-8 lg:px-14 py-4 max-w-[1440px] mx-auto w-full relative z-10 gap-8 lg:gap-8">
         {/* 3. Kolom Kiri: Judul Hero + Kartu Form Login / Sign Up */}
         <div className="w-full lg:w-[46%] flex flex-col justify-between z-10 py-2">
           {/* Blok Judul Utama (Berubah sesuai mode signin / signup) */}
           <div>
-            <h1 className="text-4xl lg:text-[46px] font-light tracking-wide text-white leading-[1.15] uppercase font-sans">
+            <h1 className="text-2xl sm:text-4xl lg:text-[46px] font-light tracking-wide text-white leading-[1.15] uppercase font-sans">
               {mode === 'signin' ? 'Master Your Workflow' : 'Elevate Your Focus'}
             </h1>
-            <p className="text-[11px] tracking-[0.2em] text-zinc-400 mt-3 uppercase font-medium">
+            <p className="text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] text-zinc-400 mt-2.5 sm:mt-3 uppercase font-medium">
               {mode === 'signin'
                 ? 'Organize your tasks, time, and priorities in one workspace'
                 : 'Create an account to streamline your academic & project life'}
@@ -278,7 +278,7 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
           </div>
 
           {/* Kartu Form Autentikasi (Glassmorphism Gelap) */}
-          <div className="my-7 bg-zinc-950/80 border border-zinc-800/90 backdrop-blur-md rounded-2xl p-6 lg:p-7 max-w-md w-full shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
+          <div className="my-5 sm:my-7 bg-zinc-950/80 border border-zinc-800/90 backdrop-blur-md rounded-2xl p-5 sm:p-6 lg:p-7 max-w-md w-full shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
             {/* Tombol Switcher Pil: Pindah antara Sign In & Create Account */}
             <div className="flex items-center bg-zinc-900/90 border border-zinc-800 p-1 rounded-full w-fit mb-5">
               {/* KATA KUNCI: BUTTON TAB SIGN IN - Tab pengubah mode form ke Masuk/Login */}
@@ -514,9 +514,9 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
         </div>
 
         {/* 4. Right Column: Rotating Orbital Graphic & Centerpiece */}
-        <div className="w-full lg:w-[54%] relative flex items-center justify-center py-6">
+        <div className="w-full lg:w-[54%] relative flex items-center justify-center py-4 sm:py-6">
           {/* Outer Orbital Ring Container */}
-          <div className="w-[440px] h-[440px] sm:w-[500px] sm:h-[500px] lg:w-[540px] lg:h-[540px] rounded-full border border-zinc-800/90 relative flex items-center justify-center">
+          <div className="w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] lg:w-[540px] lg:h-[540px] rounded-full border border-zinc-800/90 relative flex items-center justify-center shrink-0">
             {/* The Outer Orbit Loop (Rotates continuously at speed selected) */}
             <div
               className="absolute inset-0 rounded-full"
@@ -526,19 +526,19 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
             >
               {/* Planetary Dot 1: Solid White Dot */}
               <div
-                className="w-6 h-6 rounded-full bg-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.5)] absolute -left-3 top-1/2 -translate-y-1/2"
+                className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.5)] absolute -left-2 sm:-left-3 top-1/2 -translate-y-1/2"
                 title="White Node"
               />
 
               {/* Planetary Dot 2: Dark Zinc Dot with Border */}
               <div
-                className="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700 shadow-md absolute bottom-[13%] left-[17%]"
+                className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-zinc-800 border border-zinc-700 shadow-md absolute bottom-[13%] left-[17%]"
                 title="Dark Node"
               />
 
               {/* Planetary Dot 3: Medium Grey Dot */}
               <div
-                className="w-7 h-7 rounded-full bg-zinc-600 shadow-sm absolute top-[14%] right-[16%]"
+                className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-zinc-600 shadow-sm absolute top-[14%] right-[16%]"
                 title="Grey Node"
               />
             </div>
@@ -548,9 +548,9 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
               type="button"
               onClick={handleCycleSpeed}
               title={`Cycle Orbit Speed (Current: ${currentSpeed}s/rev)`}
-              className="w-12 h-12 rounded-full bg-white text-zinc-950 flex flex-col items-center justify-center shadow-[0_4px_24px_rgba(255,255,255,0.3)] cursor-pointer hover:scale-110 active:scale-95 transition-all z-20 absolute -right-6 top-1/2 -translate-y-1/2 group"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-zinc-950 flex flex-col items-center justify-center shadow-[0_4px_24px_rgba(255,255,255,0.3)] cursor-pointer hover:scale-110 active:scale-95 transition-all z-20 absolute -right-5 sm:-right-6 top-1/2 -translate-y-1/2 group"
             >
-              <div className="flex flex-col items-center leading-none text-zinc-950 font-bold text-[9px] -space-y-0.5 group-hover:scale-110 transition-transform">
+              <div className="flex flex-col items-center leading-none text-zinc-950 font-bold text-[8px] sm:text-[9px] -space-y-0.5 group-hover:scale-110 transition-transform">
                 <span>▲</span>
                 <span>▼</span>
               </div>
@@ -560,7 +560,7 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
             </button>
 
             {/* Custom SVG Monochrome Kinetic Chronometer & Eclipse Dial */}
-            <div className="w-[320px] h-[320px] sm:w-[360px] sm:h-[360px] relative flex items-center justify-center">
+            <div className="w-[185px] h-[185px] sm:w-[270px] sm:h-[270px] md:w-[320px] md:h-[320px] lg:w-[360px] lg:h-[360px] relative flex items-center justify-center">
               {/* Counter-rotating Dial Layer */}
               <svg
                 viewBox="0 0 340 340"
@@ -704,7 +704,7 @@ export const AuthLandingView: React.FC<AuthLandingViewProps> = ({
       </main>
 
       {/* 5. FOOTER KANAN BAWAH: TOMBOL ENTER WORKSPACE -> */}
-      <footer className="h-20 px-8 lg:px-12 flex items-center justify-end shrink-0 relative z-20">
+      <footer className="h-16 sm:h-20 px-4 sm:px-8 lg:px-12 flex items-center justify-center lg:justify-end shrink-0 relative z-20">
         {/* KATA KUNCI: BUTTON ENTER WORKSPACE - Tombol bulat kanan untuk masuk ke Workspace (submit form) */}
         <button
           type="button"

@@ -43,10 +43,10 @@ export const FocusMiniDock: React.FC<FocusMiniDockProps> = ({
   return (
     <aside
       aria-label="Integrated Focus Dock"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3.5 bg-[#131B2E]/95 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] select-none animate-in slide-in-from-bottom-4 duration-200"
+      className="fixed bottom-16 inset-x-3 md:bottom-6 md:inset-x-auto md:right-6 z-50 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3.5 bg-[#131B2E]/95 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 sm:px-4 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] select-none animate-in slide-in-from-bottom-4 duration-200"
     >
       {/* Active task info */}
-      <div className="flex items-center gap-2.5 pr-2 border-r border-white/10 max-w-[240px]">
+      <div className="flex items-center gap-2.5 pr-2 border-r border-white/10 max-w-[165px] sm:max-w-[240px] min-w-0">
         <div className="relative flex items-center justify-center shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
           {!session.isPaused && (

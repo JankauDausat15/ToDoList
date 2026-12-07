@@ -180,13 +180,13 @@ export const EisenhowerMatrixView: React.FC<EisenhowerMatrixViewProps> = ({
 
   return (
     <div
-      className={`flex-1 overflow-y-auto p-6 md:p-8 select-none transition-colors ${
+      className={`flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-8 select-none transition-colors ${
         isDark ? 'bg-[#151518] text-white' : 'bg-white text-gray-900'
       }`}
     >
-      <div className="max-w-6xl mx-auto flex flex-col space-y-6">
+      <div className="max-w-6xl mx-auto flex flex-col space-y-5 sm:space-y-6">
         {/* KATA KUNCI: REKAP STATUS TUGAS DASHBOARD - 4 kotak ringkasan jumlah tugas sesuai papan Kanban user */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {recapCards.map((card) => {
             const CardIcon = card.icon
             return (
@@ -250,26 +250,26 @@ export const EisenhowerMatrixView: React.FC<EisenhowerMatrixViewProps> = ({
 
           {/* Right: Matrix Productivity Summary Card */}
           <div
-            className={`lg:col-span-7 rounded-3xl p-6 border transition-all h-full flex flex-col justify-between ${
+            className={`lg:col-span-7 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border transition-all h-full flex flex-col justify-between ${
               isDark
                 ? 'bg-[#18181B] border-white/10 shadow-sm'
                 : 'bg-white border-gray-100 shadow-sm'
             }`}
           >
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-white/5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-white/5">
                 <div>
-                  <h3 className={`text-[17px] font-bold tracking-tight flex items-center gap-2 ${
+                  <h3 className={`text-[15px] sm:text-[17px] font-bold tracking-tight flex items-center gap-2 ${
                     isDark ? 'text-white' : 'text-zinc-900'
                   }`}>
                     <TrendingUp size={16} className={isDark ? 'text-white' : 'text-zinc-900'} />
                     <span>Prioritas & Beban Kerja (Eisenhower Matrix)</span>
                   </h3>
-                  <p className="text-[12px] font-normal text-zinc-400 mt-0.5">
+                  <p className="text-[11px] sm:text-[12px] font-normal text-zinc-400 mt-0.5">
                     Distribusi tugas berdasarkan urgensi dan dampak terhadap produktivitas
                   </p>
                 </div>
-                <span className={`text-[11px] font-semibold tabular-nums px-3 py-1 rounded-full ${
+                <span className={`self-start sm:self-auto shrink-0 text-[11px] font-semibold tabular-nums px-3 py-1 rounded-full ${
                   isDark ? 'bg-zinc-800 text-zinc-200 border border-zinc-700' : 'bg-zinc-100 text-zinc-800'
                 }`}>
                   {taskSummary.total === 0
@@ -279,7 +279,7 @@ export const EisenhowerMatrixView: React.FC<EisenhowerMatrixViewProps> = ({
               </div>
 
               {/* 4 Quadrant Quick Stat Bars with Strict Monochrome Hierarchy */}
-              <div className="grid grid-cols-2 gap-3.5 mt-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 mt-4 sm:mt-5">
                 <div className={`p-3.5 rounded-2xl border ${
                   isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-zinc-50 border-zinc-100'
                 }`}>
@@ -330,9 +330,9 @@ export const EisenhowerMatrixView: React.FC<EisenhowerMatrixViewProps> = ({
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-white/5 flex items-center justify-between text-[12px] text-zinc-400">
+            <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] sm:text-[12px] text-zinc-400">
               <span className="flex items-center gap-1.5">
-                <Sparkles size={13} className="text-zinc-400" /> Selesai {taskSummary.done} dari {taskSummary.total} tugas
+                <Sparkles size={13} className="text-zinc-400 shrink-0" /> Selesai {taskSummary.done} dari {taskSummary.total} tugas
               </span>
               <span className={`font-medium tabular-nums ${isDark ? 'text-zinc-200' : 'text-zinc-600'}`}>
                 Total {allTasks.length} tugas ({taskSummary.todo} To Do • {taskSummary.inProgress} In Progress)
@@ -342,14 +342,14 @@ export const EisenhowerMatrixView: React.FC<EisenhowerMatrixViewProps> = ({
         </div>
 
         {/* Clean 2x2 Matrix Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 flex-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 flex-1">
           {quadrants.map((q) => {
             const Icon = q.icon
 
             return (
               <div
                 key={q.id}
-                className={`rounded-2xl p-5 border flex flex-col min-h-[260px] shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
+                className={`rounded-2xl p-4 sm:p-5 border flex flex-col min-h-[200px] sm:min-h-[260px] shadow-[0_2px_8px_rgba(0,0,0,0.03)] ${
                   isDark
                     ? 'bg-[#18181B] border-white/[0.08]'
                     : 'bg-white border-zinc-200/80'

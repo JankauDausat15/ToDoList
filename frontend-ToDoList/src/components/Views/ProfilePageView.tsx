@@ -169,14 +169,14 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
   return (
     <div
-      className={`flex-1 overflow-y-auto p-8 select-none transition-colors ${
+      className={`flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-8 select-none transition-colors ${
         isDark ? 'bg-[#151518] text-white' : 'bg-[#FAFAFA] text-gray-900'
       }`}
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
         {/* Page Title */}
-        <div className="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-white/5">
-          <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100 dark:border-white/5">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
             My Profile
           </h2>
           {isSavedNotice && (
@@ -188,15 +188,15 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
         {/* Card 1: User Avatar & Basic Info */}
         <div
-          className={`rounded-2xl p-6 border transition-all flex items-center justify-between gap-6 ${
+          className={`rounded-2xl p-4 sm:p-6 border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 ${
             isDark
               ? 'bg-[#18181B] border-white/10 shadow-sm'
               : 'bg-white border-gray-100 shadow-sm'
           }`}
         >
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4 sm:gap-5 min-w-0">
             {/* Avatar with circular frame */}
-            <div className="relative group">
+            <div className="relative group shrink-0">
               {/* KATA KUNCI: INPUT FOTO PROFIL - Input upload file foto profil baru */}
               <input
                 type="file"
@@ -232,12 +232,12 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
             </div>
 
             {/* Name, email, address */}
-            <div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug truncate">
                 {firstName} {lastName}
               </h3>
-              <p className="text-xs text-gray-400 mt-0.5">{email || 'user@workspace.io'}</p>
-              <p className="text-xs text-gray-400 mt-0.5">{address || 'Indonesia'}</p>
+              <p className="text-xs text-gray-400 mt-0.5 truncate">{email || 'user@workspace.io'}</p>
+              <p className="text-xs text-gray-400 mt-0.5 truncate">{address || 'Indonesia'}</p>
             </div>
           </div>
 
@@ -245,7 +245,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
           <button
             type="button"
             onClick={() => setIsEditingPersonal((prev) => !prev)}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+            className={`self-start sm:self-auto shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
               isDark
                 ? 'border-white/10 text-gray-300 hover:text-white hover:bg-white/5'
                 : 'border-gray-200 text-gray-700 hover:text-gray-900 hover:bg-gray-50'
@@ -258,13 +258,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
         {/* Kartu 2: Informasi Pribadi (Personal Information) */}
         <div
-          className={`rounded-2xl p-6 border transition-all space-y-5 ${
+          className={`rounded-2xl p-4 sm:p-6 border transition-all space-y-5 ${
             isDark
               ? 'bg-[#18181B] border-white/10 shadow-sm'
               : 'bg-white border-gray-100 shadow-sm'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-base font-bold text-gray-900 dark:text-white">
               Personal Information
             </h4>
@@ -393,13 +393,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
         {/* Card 3: Professional Information */}
         <div
-          className={`rounded-2xl p-6 border transition-all space-y-5 ${
+          className={`rounded-2xl p-4 sm:p-6 border transition-all space-y-5 ${
             isDark
               ? 'bg-[#18181B] border-white/10 shadow-sm'
               : 'bg-white border-gray-100 shadow-sm'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-base font-bold text-gray-900 dark:text-white">
               Professional Information
             </h4>
@@ -485,13 +485,13 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
 
         {/* KATA KUNCI: KARTU GANTI PASSWORD PROFIL - Form ubah password akun langsung ke tabel users MySQL */}
         <div
-          className={`rounded-2xl p-6 border transition-all space-y-5 ${
+          className={`rounded-2xl p-4 sm:p-6 border transition-all space-y-5 ${
             isDark
               ? 'bg-[#18181B] border-white/10 shadow-sm'
               : 'bg-white border-gray-100 shadow-sm'
           }`}
         >
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-3">
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
@@ -633,7 +633,7 @@ export const ProfilePageView: React.FC<ProfilePageViewProps> = ({
                 })}
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-1">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => {
